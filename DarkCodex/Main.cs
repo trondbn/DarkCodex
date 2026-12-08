@@ -526,6 +526,7 @@ namespace Shared
             PatchUnique(typeof(Patch_AllowAchievements));
             PatchSafe(typeof(Patch_FixPolymorphGather));
             PatchSafe(typeof(Patch_TrueGatherPowerLevel));
+            PatchSafe(typeof(Patch_GatherPowerWithWeapons));
             PatchSafe(typeof(Patch_KineticistAllowOpportunityAttack));
             PatchSafe(typeof(Patch_EnvelopingWindsCap));
             PatchSafe(typeof(Patch_MagicItemAdept));

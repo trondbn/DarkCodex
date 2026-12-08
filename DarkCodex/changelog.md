@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.9.6.1]
+- added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
+
 ## [1.9.6]
 - fixed BlueprintParametrizedFeature to return spells that do not have CraftInfoComponent, fix #357
 - updated limitless logic to make use of the new free-blueprints list (which will fix a couple of limitless activatables)
