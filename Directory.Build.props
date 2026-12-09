@@ -7,4 +7,12 @@
 	
 	<Import Condition="Exists('Directory.Build.props.default')" Project="Directory.Build.props.default" />
 	<Import Condition="Exists('Directory.Build.props.user')" Project="Directory.Build.props.user" />
+
+	<PropertyGroup>
+		<!-- SolutionDir is only set when building through the .sln; fall back to the repo root so a single .csproj builds too -->
+		<SolutionDir Condition="'$(SolutionDir)' == '' Or '$(SolutionDir)' == '*Undefined*'">$(MSBuildThisFileDirectory)</SolutionDir>
+		<!-- @Shared/UnityMod references Unity/Newtonsoft from @Shared/non-public/lib, which is not part of the submodule;
+			 use the game's own copies when that folder is absent -->
+		<Lib Condition="'$(Lib)' == '' And !Exists('$(MSBuildThisFileDirectory)@Shared/non-public/lib/UnityEngine.dll')">$(GameManaged)/</Lib>
+	</PropertyGroup>
 </Project>
