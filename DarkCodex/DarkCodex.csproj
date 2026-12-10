@@ -95,7 +95,7 @@
 			<_CopyItems Include="$(SolutionDir)\CodexLib\CodexLib.dll" />
 
 			<_CopySettings Include="$(ModFolder)\$(TargetName)\blueprints.txt" />
-			<_CopySettings Include="$(ModFolder)\blueprints_dynamic.txt" />
+			<_CopySettings Include="$(ModFolder)\$(TargetName)\blueprints_dynamic.txt" />
 			<_CopySettings Include="$(ModFolder)\$(TargetName)\enGB.json" />
 			<_CopySettings Include="$(ModFolder)\$(TargetName)\enchantenGB.json" />
 			<_CopySettings Include="$(ModFolder)\$(TargetName)\zhCN.json" />
