@@ -1,7 +1,7 @@
 # Changelog
 
 ## [1.9.6.2]
-- added patch 'Sacred Armor Stacking': Warpriest Sacred Armor's enhancement bonus stacks with the armor's own enhancement bonus again (up to +5) when TabletopTweaks is installed, which otherwise only uses the higher of the two
+- added patch 'Sacred Armor Stacking': Warpriest Sacred Armor's enhancement bonus stacks with the armor's own enhancement bonus again (up to +5) when TabletopTweaks is installed, which otherwise only uses the higher of the two; also stops the Sacred Armor bonus from briefly dropping off when combat starts
 
 ## [1.9.6.1]
 - added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
