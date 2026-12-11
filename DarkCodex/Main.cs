@@ -556,6 +556,7 @@ namespace Shared
             PatchSafe(typeof(Patch_LimitlessActivatables));
             PatchSafe(typeof(Patch_FixFeatureSelection));
             PatchSafe(typeof(Patch_SacredArmorStacking));
+            PatchSafe(typeof(Patch_SacredWeaponKeepAlive));
             //PatchSafe(typeof(Patch_FixEldritchArcherSpellstrike)); // TODO: fix or remove
 
             // Spells - early
