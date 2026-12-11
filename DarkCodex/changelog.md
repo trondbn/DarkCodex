@@ -3,6 +3,8 @@
 ## [1.9.6.2]
 - added patch 'Sacred Armor Stacking': Warpriest Sacred Armor's enhancement bonus stacks with the armor's own enhancement bonus again (up to +5) when TabletopTweaks is installed, which otherwise only uses the higher of the two; also stops the Sacred Armor bonus from briefly dropping off when combat starts
 - added patch 'Sacred Weapon Keep Alive': Warpriest Sacred Weapon reapplies its weapon enchantment if it is lost while Sacred Weapon is still on (after 40 rounds, a map change, loading a save or swapping weapons); mostly matters with Limitless Sacred Warpriest, which keeps Sacred Weapon on outside combat
+- fixed Cackle/Chant (passive) not extending hexes on enemies, and doing nothing on the round it is turned on
+- added patch 'Activatable Pay End Of Turn': in turn-based mode Cackle/Chant (passive) use the move action at the end of the turn instead of the start, so they can be turned off and the move action used for something else that round
 - added patch 'Ranged Legerdemain Ignored': enemies ignore the invisible helper that Ranged Legerdemain summons to disarm traps and open locks at range; they can't see it, target it or start combat because of it
 
 ## [1.9.6.1]

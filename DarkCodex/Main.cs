@@ -532,6 +532,7 @@ namespace Shared
             PatchSafe(typeof(Patch_MagicItemAdept));
             PatchSafe(typeof(Patch_ActivatableOnNewRound));
             PatchSafe(typeof(Patch_ActivatableHandleUnitRunCommand));
+            PatchSafe(typeof(Patch_ActivatablePayEndOfTurn));
             PatchSafe(typeof(Patch_ActivatableOnTurnOn));
             PatchSafe(typeof(Patch_ActivatableTryStart));
             PatchSafe(typeof(Patch_ResourcefulCaster));

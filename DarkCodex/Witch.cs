@@ -179,11 +179,10 @@ namespace DarkCodex
                 deactivateWhenDead: true,
                 deactivateImmediately: false
                 ).SetComponents(
+                new ActivatableRunActionsAround(runCackle, 30.Feet(), cackle),
                 consume_move);
             cackle_buff.SetComponents(
-                cackle_addarea,
-                new BuffRunEachRound(runCackle, radius: default, affectAlly: true, affectEnemy: true)
-                );
+                cackle_addarea);
 
             var runChant = chant.GetComponent<AbilityEffectRunAction>().Actions;
             var chant_addarea = Helper.CreateBlueprintAbilityAreaEffect(
@@ -208,11 +207,10 @@ namespace DarkCodex
                 deactivateWhenDead: true,
                 deactivateImmediately: false
                 ).SetComponents(
+                new ActivatableRunActionsAround(runChant, 30.Feet(), chant),
                 consume_move);
             chant_buff.SetComponents(
-                chant_addarea,
-                new BuffRunEachRound(runChant, radius: default, affectAlly: true, affectEnemy: true)
-                );
+                chant_addarea);
 
             Helper.AppendAndReplace(ref cackle_feat.GetComponent<AddFacts>().m_Facts, cackle_passiv.ToRef());
             Helper.AppendAndReplace(ref chant_feat.GetComponent<AddFacts>().m_Facts, chant_passiv.ToRef());
