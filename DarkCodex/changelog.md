@@ -6,6 +6,7 @@
 - fixed Cackle/Chant (passive) not extending hexes on enemies, and doing nothing on the round it is turned on
 - added patch 'Activatable Pay End Of Turn': in turn-based mode Cackle/Chant (passive) use the move action at the end of the turn instead of the start, so they can be turned off and the move action used for something else that round
 - added patch 'Ranged Legerdemain Ignored': enemies ignore the invisible helper that Ranged Legerdemain summons to disarm traps and open locks at range; they can't see it, target it or start combat because of it
+- added patch 'Dismiss Free Action': abilities that dismiss your area effects (Dismiss Area Effect, Kineticist Dismiss Infusion and similar abilities from mods) are free actions instead of standard actions
 
 ## [1.9.6.1]
 - added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
