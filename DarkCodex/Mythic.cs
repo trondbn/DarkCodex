@@ -24,6 +24,12 @@ using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Commands.Base;
 using Kingmaker.UnitLogic.FactLogic;
 using Kingmaker.UnitLogic.Mechanics.Components;
+using Kingmaker.UnitLogic.Abilities.Components.AreaEffects;
+using Kingmaker.UnitLogic.Mechanics;
+using Kingmaker.UnitLogic.Mechanics.Actions;
+using Kingmaker.UnitLogic.Mechanics.Conditions;
+using Kingmaker.Designers.EventConditionActionSystem.Actions;
+using Kingmaker.ElementsSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1020,6 +1026,90 @@ namespace DarkCodex
                 Helper.ToRef<BlueprintFeatureReference>("64c5dfe0ba664dd38b7e914ef0912a1c")); //ElementalRampagerRampageFeature
             Helper.Get<BlueprintActivatableAbility>("5814af7966274c2f9f0456c5f4ab271c").GetComponent<ActivatableAbilityResourceLogic>().m_FreeBlueprint
                 = Helper.ToRef<BlueprintUnitFactReference>("5cb58e6e406525342842a073fb70d068"); //LimitlessRage
+        }
+
+        /// <summary>
+        /// Vanilla Mythic Inspiration swaps the area's effect buff for a "mythic" copy when the performer has the feat.
+        /// Do the same for Inspire Greatness and Inspire Heroics. Their areas are shared by bards, skalds, Sensei and Martyr.
+        /// The bonuses are typed (competence, morale, dodge), so the mythic copy must replace the normal buff, not add to it.
+        /// </summary>
+        [PatchInfo(Severity.Create, "Mythic Inspiration Greatness/Heroics", "Mythic Inspiration also increases the bonuses of Inspire Greatness and Inspire Heroics", true)]
+        public static void PatchMythicInspiration()
+        {
+            var mythicInspire = Helper.ToRef<BlueprintUnitFactReference>("69fad80df0d44dfea19aef513db959c2"); //MythicInspire
+
+            // vanilla increase: 1 + 1 for every three mythic ranks above 1st
+            // StartPlusDivStep is 1 + (rank - start) / step, so start = 1 - 3 * baseBonus gives baseBonus + 1 + (rank - 1) / 3
+            ContextRankConfig mythicRank(AbilityRankType type, int baseBonus)
+                => Helper.CreateContextRankConfig(ContextRankBaseValueType.MythicLevel, ContextRankProgression.StartPlusDivStep, type, startLevel: 1 - 3 * baseBonus, stepLevel: 3);
+
+            // Inspire Greatness: +2 competence to attack, +1 competence to Fortitude (the bonus hit dice are left alone)
+            var greatnessBuff = Helper.Get<BlueprintBuff>("ec38c2e60d738584983415cb8a4f508d"); //InspireGreatnessEffectBuff
+            var greatnessMythic = greatnessBuff.Clone("InspireGreatnessMythicEffectBuff");
+            foreach (var stat in greatnessMythic.ComponentsArray.OfType<AddContextStatBonus>())
+            {
+                stat.Multiplier = 1;
+                if (stat.Stat == StatType.AdditionalAttackBonus)
+                    stat.Value = Helper.ContextDefault;
+                else if (stat.Stat == StatType.SaveFortitude)
+                    stat.Value = Helper.ContextDamageBonus;
+            }
+            greatnessMythic.AddComponents(
+                mythicRank(AbilityRankType.Default, 2),
+                mythicRank(AbilityRankType.DamageBonus, 1));
+
+            var greatnessArea = Helper.Get<BlueprintAbilityAreaEffect>("23ddd38738bd1d84595f3cdbb8512873"); //InspireGreatnessArea
+            var greatnessApply = greatnessArea.ComponentsArray.OfType<AbilityAreaEffectBuff>().First(f => f.m_Buff.Equals(greatnessBuff.ToRef()));
+            Helper.AppendAndReplace(ref greatnessApply.Condition.Conditions, NotCasterHasFact(mythicInspire));
+            greatnessArea.AddComponents(new AbilityAreaEffectBuff
+            {
+                Condition = new ConditionsChecker
+                {
+                    Operation = Operation.And,
+                    Conditions = [new ContextConditionIsAlly(), Helper.CreateContextConditionCasterHasFact(mythicInspire)]
+                },
+                CheckConditionEveryRound = false,
+                m_Buff = greatnessMythic.ToRef(),
+            });
+
+            // Inspire Heroics: +4 morale to saves, +4 dodge to AC
+            var heroicsBuff = Helper.Get<BlueprintBuff>("1bf7ed0b96c6433c8c6763b429fec784"); //InspireHeroicsEffectBuff
+            var heroicsMythic = heroicsBuff.Clone("InspireHeroicsMythicEffectBuff");
+            foreach (var stat in heroicsMythic.ComponentsArray.OfType<AddContextStatBonus>())
+            {
+                stat.Multiplier = 1;
+                stat.Value = Helper.ContextDefault;
+            }
+            heroicsMythic.AddComponents(mythicRank(AbilityRankType.Default, 4));
+
+            // the area applies its buffs with actions instead of AbilityAreaEffectBuff
+            var heroicsArea = Helper.Get<BlueprintAbilityAreaEffect>("1be964f750eea8748a76e92744746efb"); //InspireHeroicsArea
+            var heroicsRun = heroicsArea.GetComponent<AbilityAreaEffectRunAction>();
+            var heroicsEnter = heroicsRun.UnitEnter.Actions.OfType<Conditional>()
+                .First(c => c.IfTrue.Actions.OfType<ContextActionApplyBuff>().Any(a => a.m_Buff.Equals(heroicsBuff.ToRef())));
+            var heroicsApply = heroicsEnter.IfTrue.Actions.OfType<ContextActionApplyBuff>().First(a => a.m_Buff.Equals(heroicsBuff.ToRef()));
+            Helper.AppendAndReplace(ref heroicsEnter.ConditionsChecker.Conditions, NotCasterHasFact(mythicInspire));
+            Helper.AppendAndReplace(ref heroicsRun.UnitEnter.Actions, Helper.CreateConditional(
+                [new ContextConditionIsAlly(), Helper.CreateContextConditionCasterHasFact(mythicInspire)],
+                [heroicsApply.Clone(a => a.m_Buff = heroicsMythic.ToRef())]));
+
+            var heroicsRemove = heroicsRun.UnitExit.Actions.OfType<Conditional>()
+                .First(c => c.IfTrue.Actions.OfType<ContextActionRemoveBuff>().Any(a => a.m_Buff.Equals(heroicsBuff.ToRef())));
+            var heroicsRemoveAction = heroicsRemove.IfTrue.Actions.OfType<ContextActionRemoveBuff>().First(a => a.m_Buff.Equals(heroicsBuff.ToRef()));
+            Helper.AppendAndReplace(ref heroicsRemove.IfTrue.Actions, heroicsRemoveAction.Clone(a => a.m_Buff = heroicsMythic.ToRef()));
+
+            // list the two performances in the feat's description
+            var feature = mythicInspire.Get();
+            string description = feature.m_Description.ToString();
+            if (description.Contains("insightful contemplation."))
+                feature.m_Description.CreateString(description.Replace("insightful contemplation.", "insightful contemplation, inspire greatness, inspire heroics."));
+
+            static ContextConditionCasterHasFact NotCasterHasFact(BlueprintUnitFactReference fact)
+            {
+                var result = Helper.CreateContextConditionCasterHasFact(fact);
+                result.Not = true;
+                return result;
+            }
         }
 
         #region Helper

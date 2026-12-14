@@ -648,6 +648,7 @@ namespace Shared
             LoadSafe(Mythic.PatchAlwaysAChance);
             LoadSafe(Mythic.PatchElementalBarrage);
             LoadSafe(Mythic.PatchVarious);
+            LoadSafe(Mythic.PatchMythicInspiration);
 
             // Kineticist
             LoadSafe(Kineticist.CreateElementalScion);
