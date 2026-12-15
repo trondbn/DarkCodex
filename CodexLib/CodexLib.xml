@@ -380,6 +380,9 @@
         <member name="M:CodexLib.MechanicActionBarSlotSpellGroup.UpdateAutoUse">
             <returns>true if AutoUse is managed by this group</returns>
         </member>
+        <member name="F:CodexLib.MechanicActionBarSlotVariantSelection.ResourceFunc">
+            <summary>Optional number shown on the slot, e.g. a burn cost. Shows nothing when null or -1.</summary>
+        </member>
         <member name="T:CodexLib.SpellSlotLevel">
             <summary>
             Container to compare Spell Slots. Equal when itself, converted from itself, or same level of the same spontaneous spellbook.
@@ -640,6 +643,17 @@
             <param name="resource">type: <b>BlueprintAbilityResource</b></param>
             <param name="multiplier">Extra resources per matching fact.</param>
             <param name="increasingFacts">type: <b>BlueprintUnitFact</b></param>
+        </member>
+        <member name="M:CodexLib.KineticEnergizeFist.CalculateBurnCost(Kingmaker.EntitySystem.Entities.UnitEntityData,CodexLib.KineticistTree.Element)">
+            <summary>
+            Burn of one use with the given element: 1 for the infusion, 2 more for composite blasts, plus every
+            burn modifier that applies to that element's blast (substance infusions, boosts, burn reductions, ...).
+            </summary>
+        </member>
+        <member name="M:CodexLib.KineticEnergizeFist.GetActionBarBurnCost">
+            <summary>
+            Burn shown on the action bar for the selected element, or -1 if no element is selected.
+            </summary>
         </member>
         <member name="T:CodexLib.ManeuverBonusHasFact">
             <summary>
@@ -1474,6 +1488,16 @@
         <member name="T:CodexLib.Patches.Patch_ActivatableActionBar">
             <summary>
             Adds logic for automatic-only activatable. Set WeightInGroup to restrict use of Activatable.
+            </summary>
+        </member>
+        <member name="M:CodexLib.Patches.Patch_ActivatableActionBar.ShowEnergizeBurn(Kingmaker.UI.UnitSettings.MechanicActionBarSlotActivableAbility,System.Int32@)">
+            <summary>
+            Shows the burn cost of Energize Weapon / Kinetic Fist for the selected element, like kinetic blades do.
+            </summary>
+        </member>
+        <member name="M:CodexLib.Patches.Patch_ActivatableActionBar.EnergizeNotDisabledByBurn(Kingmaker.UI.UnitSettings.MechanicActionBarSlotActivableAbility,System.Int32,System.Boolean@)">
+            <summary>
+            A burn cost of 0 must not grey the slot out (the base logic treats 0 as "no resource left").
             </summary>
         </member>
         <member name="T:CodexLib.Patches.Patch_AOEAttackRolls">

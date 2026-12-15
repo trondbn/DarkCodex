@@ -24,14 +24,48 @@ namespace CodexLib
         {
             var data = this.Data;
 
+            var owner = this.Owner;
             var list = new List<MechanicActionBarSlot>();
             foreach (var element in KineticistTree.Instance.GetAll(true, true, archetype: true))
             {
-                if (this.Owner.HasFact(element.BlastFeature))
-                    list.Add(new MechanicActionBarSlotVariantSelection(this.Owner, element, data));
+                if (owner.HasFact(element.BlastFeature))
+                    list.Add(new MechanicActionBarSlotVariantSelection(owner, element, data)
+                    {
+                        ResourceFunc = () => CalculateBurnCost(owner, element).Total
+                    });
             }
 
             return list;
+        }
+
+        /// <summary>
+        /// Burn of one use with the given element: 1 for the infusion, 2 more for composite blasts, plus every
+        /// burn modifier that applies to that element's blast (substance infusions, boosts, burn reductions, ...).
+        /// </summary>
+        public static KineticistAbilityBurnCost CalculateBurnCost(UnitEntityData caster, KineticistTree.Element element)
+        {
+            return CalculateBurnCost(caster, element, out _);
+        }
+
+        private static KineticistAbilityBurnCost CalculateBurnCost(UnitEntityData caster, KineticistTree.Element element, out BlueprintAbility ability)
+        {
+            // the default blast stands in for the infused blast, so modifiers that apply to the blast (or its base) count
+            ability = element.BaseAbility.Get()?.AbilityVariants?.m_Variants.FirstOrDefault()?.Get();
+            var cost = new KineticistAbilityBurnCost(blast: element.IsComposite ? 2 : 0, infusion: 1, metakinesis: 0, wildTalent: 0);
+            var blueprint = ability;
+            if (blueprint != null)
+                EventBus.RaiseEvent<IKineticistCalculateAbilityCostHandler>(h => h.HandleKineticistCalculateAbilityCost(caster, blueprint, ref cost), true);
+            return cost;
+        }
+
+        /// <summary>
+        /// Burn shown on the action bar for the selected element, or -1 if no element is selected.
+        /// </summary>
+        public int GetActionBarBurnCost()
+        {
+            if (this.Data.Selected is not KineticistTree.Element element)
+                return -1;
+            return CalculateBurnCost(this.Owner, element).Total;
         }
 
         public Sprite GetIcon()
@@ -107,14 +141,12 @@ namespace CodexLib
                 return;
 
             // get default blast for burn calculation
-            var ability = element.BaseAbility.Get()?.AbilityVariants?.m_Variants.FirstOrDefault()?.Get();
+            var cost = CalculateBurnCost(evt.Initiator, element, out var ability);
             var abilityData = new AbilityData(ability, evt.Initiator);
 
             // handle burn
             if (!kineticist.IsBladeActivated)
             {
-                var cost = new KineticistAbilityBurnCost(blast: element.IsComposite ? 2 : 0, infusion: 1, metakinesis: 0, wildTalent: 0);
-                EventBus.RaiseEvent<IKineticistCalculateAbilityCostHandler>(h => h.HandleKineticistCalculateAbilityCost(evt.Initiator, ability, ref cost), true);
                 int total = cost.Total;
 
                 // if burn cannot be paid, remove damage and return

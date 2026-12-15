@@ -9,6 +9,9 @@ namespace CodexLib
     {
         public IUIDataProvider Blueprint;
         public VariantSelectionData SelectionData;
+        /// <summary>Optional number shown on the slot, e.g. a burn cost. Shows nothing when null or -1.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public Func<int> ResourceFunc;
 
         public MechanicActionBarSlotVariantSelection(UnitEntityData unit, IUIDataProvider blueprint, VariantSelectionData selection)
         {
@@ -36,7 +39,7 @@ namespace CodexLib
         public override string GetTitle() => Blueprint.Name;
         public override string GetDescription() => Blueprint.Description;
         public override Sprite GetIcon() => Blueprint.Icon;
-        public override int GetResource() => -1;
+        public override int GetResource() => ResourceFunc?.Invoke() ?? -1;
         public override bool IsCasting() => false;
         public override TooltipBaseTemplate GetTooltipTemplate() => new TooltipTemplateDataProvider(new UIData(GetTitle(), GetDescription(), GetIcon()));
     }
