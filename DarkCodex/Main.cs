@@ -561,6 +561,7 @@ namespace Shared
             PatchSafe(typeof(Patch_LegerdemainIgnored));
             PatchSafe(typeof(Patch_DismissFreeAction));
             PatchSafe(typeof(Patch_InstantUnlockDisarm));
+            PatchSafe(typeof(Patch_KineticBladeTwoHanded));
             //PatchSafe(typeof(Patch_FixEldritchArcherSpellstrike)); // TODO: fix or remove
 
             // Spells - early

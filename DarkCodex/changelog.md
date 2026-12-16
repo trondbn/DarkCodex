@@ -8,6 +8,7 @@
 - added patch 'Ranged Legerdemain Ignored': enemies ignore the invisible helper that Ranged Legerdemain summons to disarm traps and open locks at range; they can't see it, target it or start combat because of it
 - added patch 'Dismiss Free Action': abilities that dismiss your area effects (Dismiss Area Effect, Kineticist Dismiss Infusion and similar abilities from mods) are free actions instead of standard actions
 - added patch 'Instant Unlock Disarm': unlocking locks and disarming traps is instantaneous, without the interact animation; opening unlocked doors and chests is unchanged
+- added patch 'Kinetic Blade Two-Handed': kinetic blades are animated as wielded in two hands while the other hand is empty; visual only, the blade's rules are unchanged
 - added mythic ability 'Limitless Divine Weapon Bond': paladins no longer have a limited number of Divine Weapon Bond uses per day
 - added 'Mythic Inspiration Greatness/Heroics': Mythic Inspiration also increases the bonuses of Inspire Greatness (attack and Fortitude) and Inspire Heroics (saves and AC) by 1 + 1 for every three mythic ranks above 1st
 
