@@ -9,6 +9,7 @@
 - added patch 'Dismiss Free Action': abilities that dismiss your area effects (Dismiss Area Effect, Kineticist Dismiss Infusion and similar abilities from mods) are free actions instead of standard actions
 - added patch 'Instant Unlock Disarm': unlocking locks and disarming traps is instantaneous, without the interact animation; opening unlocked doors and chests is unchanged
 - added patch 'Kinetic Blade Two-Handed': kinetic blades are animated as wielded in two hands while the other hand is empty; visual only, the blade's rules are unchanged
+- added patch 'Fix Area Infusion Triggers': fixes substance infusions (like Synaptic) using save DC 11 while an item or toggle aura (like the Holy Symbol of Iomedae) is active; such auras copied your infusions and applied them with their own context instead of your blast's
 - added mythic ability 'Limitless Divine Weapon Bond': paladins no longer have a limited number of Divine Weapon Bond uses per day
 - added 'Mythic Inspiration Greatness/Heroics': Mythic Inspiration also increases the bonuses of Inspire Greatness (attack and Fortitude) and Inspire Heroics (saves and AC) by 1 + 1 for every three mythic ranks above 1st
 
