@@ -424,6 +424,29 @@ namespace DarkCodex
             Helper.AddMythicTalent(limitless);
         }
 
+        [PatchInfo(Severity.Create, "Limitless Divine Weapon Bond", "mythic ability: infinite paladin Divine Weapon Bond uses", true)]
+        public static void CreateLimitlessDivineWeaponBond()
+        {
+            var bond_resource = BlueprintGuid.Parse("3683d1af071c1744185ff93cba9db10b"); //WeaponBondResourse
+            var bond_prereq = Helper.ToRef<BlueprintFeatureReference>("1c7cdc1605554954f838d85bbdd22d90"); //WeaponBondFeature
+            var hunter_prereq = Helper.ToRef<BlueprintFeatureReference>("275d3dd6cad51cf4db9b0bceebff02f2"); //DivineHunterBondFeature (shares the resource)
+
+            var limitless = Helper.CreateBlueprintFeature(
+                "LimitlessDivineWeaponBond",
+                "Limitless Divine Weapon Bond",
+                "Your deity's power flows through your weapon without end.\nBenefit: You no longer have a limited amount of Divine Weapon Bond uses per day.",
+                group: FeatureGroup.MythicAbility,
+                icon: bond_prereq.Get().Icon
+                ).SetComponents(
+                Helper.CreatePrerequisiteFeature(bond_prereq, true),
+                Helper.CreatePrerequisiteFeature(hunter_prereq, true)
+                );
+
+            SetResourceDecreasing(bond_resource, limitless);
+
+            Helper.AddMythicTalent(limitless);
+        }
+
         [PatchInfo(Severity.Create, "Limitless Warpriest Blessing", "mythic ability: use blessing powers at will", true)]
         public static void CreateLimitlessWarpriestBlessing()
         {

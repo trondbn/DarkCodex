@@ -623,6 +623,7 @@ namespace Shared
             LoadSafe(Mythic.CreateLimitlessShaman);
             LoadSafe(Mythic.CreateLimitlessWarpriest);
             LoadSafe(Mythic.CreateLimitlessWarpriestBlessing);
+            LoadSafe(Mythic.CreateLimitlessDivineWeaponBond);
             LoadSafe(Mythic.CreateLimitlessInquisitorBane);
             LoadSafe(Mythic.CreateLimitlessBloodlineClaws);
             LoadSafe(Mythic.ExtendLimitlessAnimalFocus);
