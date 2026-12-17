@@ -642,7 +642,7 @@ namespace DarkCodex
             soulability.AddComponents(new AbilityRequirementOnlyCombat() { Not = true });
         }
 
-        [PatchInfo(Severity.Extend, "Various Tweaks", "bowling works with sandstorm blast, apply PsychokineticistStat setting, fixed Negative Energy Mastery", true)]
+        [PatchInfo(Severity.Extend, "Various Tweaks", "bowling works with sandstorm blast, apply PsychokineticistStat setting, fixed Negative Energy Mastery, Aerial Evasion is a free action", true)]
         public static void PatchVarious()
         {
             // allow bowling infusion on sandblasts
@@ -665,6 +665,9 @@ namespace DarkCodex
             var negativeEnergy = Helper.Get<BlueprintBuff>("c02841956a5744741a68af974789d06d").GetComponent<AdditionalDiceOnAttack>();
             negativeEnergy.DamageType.Type = DamageType.Energy;
             negativeEnergy.DamageType.Energy = DamageEnergyType.NegativeEnergy;
+
+            // fixed Aerial Evasion; accepting burn for it is a free action, like the elemental defenses
+            ((BlueprintAbility)Tree.AerialEvasion.Activator.GetBlueprint()).ActionType = UnitCommand.CommandType.Free;
         }
 
         [PatchInfo(Severity.Fix, "Spell-like Blasts", "makes blasts register as spell like, instead of supernatural", false, Priority: 300)]
