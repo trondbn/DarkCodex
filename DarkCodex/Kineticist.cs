@@ -1321,6 +1321,19 @@ namespace DarkCodex
             whirlwind.AddComponents(new AbilityMainHandAttackAnimation());
         }
 
+        [PatchInfo(Severity.Fix, "Blade Whirlwind Reach", "Blade Whirlwind's 10 feet radius grows with your reach, e.g. 15 feet with Kinetic Whip", false)]
+        public static void FixBladeWhirlwindReach()
+        {
+            var whirlwind = (BlueprintAbility)Tree.BladeWhirlwind.Activator.GetBlueprint();
+
+            var around = whirlwind.GetComponent<AbilityTargetsAround>();
+            if (around == null || around.GetType() != typeof(AbilityTargetsAround)) // already replaced, e.g. by FixBladeWhirlwind
+                return;
+
+            whirlwind.ReplaceComponent(around, new AbilityTargetsAroundPlusReach(around));
+            Main.Patch(typeof(Patch_AbilityTargetsAroundPlusReach));
+        }
+
         [PatchInfo(Severity.Fix | Severity.WIP | Severity.Hidden, "Blade Whirlwind", "fix Blade Whirlwind reach and cost", false)]
         public static void FixBladeWhirlwind()
         {
