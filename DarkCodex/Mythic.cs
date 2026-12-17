@@ -444,6 +444,11 @@ namespace DarkCodex
 
             SetResourceDecreasing(bond_resource, limitless);
 
+            // the duration buff stacks; remove the old one on recast so only one is shown
+            var bond_ability = Helper.Get<BlueprintAbility>("7ff088ab58c69854b82ea95c2b0e35b4"); //WeaponBondSwitchAbility
+            var bond_buff = Helper.Get<BlueprintBuff>("bf570774501886f47b395a4bfe75eeb2"); //WeaponBondDurationBuff
+            bond_ability.GetComponent<AbilityEffectRunAction>().Actions.InsertAt(Helper.CreateContextActionRemoveBuff(bond_buff), 0);
+
             Helper.AddMythicTalent(limitless);
         }
 
