@@ -1312,6 +1312,15 @@ namespace DarkCodex
             });
         }
 
+        [PatchInfo(Severity.Fix, "Blade Whirlwind Animation", "Blade Whirlwind swings the kinetic blade instead of playing an empty-handed casting animation", false)]
+        public static void FixBladeWhirlwindAnimation()
+        {
+            var whirlwind = (BlueprintAbility)Tree.BladeWhirlwind.Activator.GetBlueprint();
+
+            whirlwind.NeedEquipWeapons = true;
+            whirlwind.AddComponents(new AbilityMainHandAttackAnimation());
+        }
+
         [PatchInfo(Severity.Fix | Severity.WIP | Severity.Hidden, "Blade Whirlwind", "fix Blade Whirlwind reach and cost", false)]
         public static void FixBladeWhirlwind()
         {

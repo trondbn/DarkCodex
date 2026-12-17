@@ -672,6 +672,7 @@ namespace Shared
             LoadSafe(Kineticist.PatchDemonCharge); // after createMobileGatheringFeat
             LoadSafe(Kineticist.PatchVarious);
             LoadSafe(Kineticist.FixBloodKineticist);
+            LoadSafe(Kineticist.FixBladeWhirlwindAnimation);
             LoadSafe(Kineticist.FixBlastsAreSpellLike);
             LoadSafe(Kineticist.FixExpandedElementFocus);
             LoadSafe(Kineticist.CreateKineticFist);
