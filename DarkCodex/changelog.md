@@ -16,6 +16,7 @@
 - added 'Mythic Inspiration Greatness/Heroics': Mythic Inspiration also increases the bonuses of Inspire Greatness (attack and Fortitude) and Inspire Heroics (saves and AC) by 1 + 1 for every three mythic ranks above 1st
 - added patch 'Activatable Group Switch': switching to another toggle of the same group (bard songs, monk style strikes and similar) takes effect at once instead of on the next round; turning a toggle off without replacing it still keeps it running until the end of the round, as before
 - fixed Aerial Evasion being a standard action; accepting burn for it is a free action, like the elemental defenses
+- added patch 'Kinetic Blade Orphans': fixes kinetic blades that stay in the hand, unlocked, after the blade is turned off; leftover blades piling up in the shared inventory merged with new ones. Saves with leftover blades are cleaned up the next time a blade is turned on or off
 
 ## [1.9.6.1]
 - added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
