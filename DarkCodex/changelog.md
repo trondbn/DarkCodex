@@ -14,6 +14,7 @@
 - added patch 'Fix Area Infusion Triggers': fixes substance infusions (like Synaptic) using save DC 11 while an item or toggle aura (like the Holy Symbol of Iomedae) is active; such auras copied your infusions and applied them with their own context instead of your blast's
 - added mythic ability 'Limitless Divine Weapon Bond': paladins no longer have a limited number of Divine Weapon Bond uses per day; casting it again replaces the active Divine Weapon Bond buff instead of stacking another one
 - added 'Mythic Inspiration Greatness/Heroics': Mythic Inspiration also increases the bonuses of Inspire Greatness (attack and Fortitude) and Inspire Heroics (saves and AC) by 1 + 1 for every three mythic ranks above 1st
+- added patch 'Activatable Group Switch': switching to another toggle of the same group (bard songs, monk style strikes and similar) takes effect at once instead of on the next round; turning a toggle off without replacing it still keeps it running until the end of the round, as before
 
 ## [1.9.6.1]
 - added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
