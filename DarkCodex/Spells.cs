@@ -612,5 +612,35 @@ namespace DarkCodex
             if (bubble.GetComponent<AbilityTargetsAround>() == null)
                 bubble.AddComponents(new AbilityTargetsAround() { m_Radius = 20.Feet(), m_TargetType = TargetType.Ally, m_Condition = new() });
         }
+
+        [PatchInfo(Severity.Extend, "Death Ward Mass", "Death Ward affects all allies within 30 feet of the target (close range) instead of one touched creature, and lasts 10 minutes per level instead of 1 minute per level")]
+        public static void PatchDeathWardMass()
+        {
+            var cast = Helper.Get<BlueprintAbility>("e9cc9378fd6841f48ad59384e79e9953"); //DeathWardCast
+            var touch = Helper.Get<BlueprintAbility>("0413915f355a38146bc6ad40cdf27b3f"); //DeathWard
+
+            // 10 minutes per level; the second buff (inside a Conditional) is a child of the first
+            var run = touch.GetComponent<AbilityEffectRunAction>();
+            foreach (var action in run.Actions.Actions)
+            {
+                if (action is ContextActionApplyBuff apply)
+                    apply.DurationValue.Rate = DurationRate.TenMinutes;
+                else if (action is Kingmaker.Designers.EventConditionActionSystem.Actions.Conditional conditional)
+                    foreach (var apply2 in conditional.IfTrue.Actions.OfType<ContextActionApplyBuff>())
+                        apply2.DurationValue.Rate = DurationRate.TenMinutes;
+            }
+            touch.LocalizedDuration = Resource.Strings.TenMinutesPerLevel;
+
+            // cast directly on allies around the target instead of holding the charge for a touch
+            cast.RemoveComponents<AbilityEffectStickyTouch>();
+            cast.AddComponents(
+                new AbilityEffectRunAction() { SavingThrowType = run.SavingThrowType, Actions = run.Actions },
+                touch.GetComponent<ContextRankConfig>().Clone(),
+                touch.GetComponent<AbilitySpawnFx>().Clone(),
+                new AbilityTargetsAround() { m_Radius = 30.Feet(), m_TargetType = TargetType.Ally, m_Condition = new() });
+            cast.Range = AbilityRange.Close;
+            cast.Animation = Kingmaker.Visual.Animation.Kingmaker.Actions.UnitAnimationActionCastSpell.CastAnimationStyle.Omni;
+            cast.LocalizedDuration = Resource.Strings.TenMinutesPerLevel;
+        }
     }
 }

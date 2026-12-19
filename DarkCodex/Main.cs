@@ -578,6 +578,7 @@ namespace Shared
             LoadSafe(Spells.CreateChillTouch);
             LoadSafe(Spells.CreateFrostbite);
             LoadSafe(Spells.PatchVarious);
+            LoadSafe(Spells.PatchDeathWardMass);
 
             // General
             LoadSafe(General.CreateSpellPerfection);
