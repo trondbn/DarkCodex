@@ -558,6 +558,8 @@ namespace Shared
             PatchSafe(typeof(Patch_AzataFavorableMagic));
             PatchSafe(typeof(Patch_RespecPartially));
             PatchSafe(typeof(Patch_LimitlessActivatables));
+            if (PatchSafe(typeof(Patch_HideToggleFx)))
+                EventBus.Subscribe(new Patch_HideToggleFx.CombatHandler());
             PatchSafe(typeof(Patch_FixFeatureSelection));
             PatchSafe(typeof(Patch_SacredArmorStacking));
             PatchSafe(typeof(Patch_SacredWeaponKeepAlive));
