@@ -1,6 +1,7 @@
 # Changelog
 
 ## [1.9.6.2]
+- added patch 'Magnetic Infusion Stacking': Magnetic Infusion's -4 AC penalty no longer stacks permanently on enemies hit with Energize Weapon; re-applying the debuff mid-attack left the old penalty behind on every hit
 - added patch 'Death Ward Mass': Death Ward affects all allies within 30 feet of the target at close range instead of one touched creature, and lasts 10 minutes per level instead of 1 minute per level
 - added patch 'Sacred Armor Stacking': Warpriest Sacred Armor's enhancement bonus stacks with the armor's own enhancement bonus again (up to +5) when TabletopTweaks is installed, which otherwise only uses the higher of the two; also stops the Sacred Armor bonus from briefly dropping off when combat starts
 - added patch 'Sacred Weapon Keep Alive': Warpriest Sacred Weapon reapplies its weapon enchantment if it is lost while Sacred Weapon is still on (after 40 rounds, a map change, loading a save or swapping weapons); mostly matters with Limitless Sacred Warpriest, which keeps Sacred Weapon on outside combat

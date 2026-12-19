@@ -1324,6 +1324,20 @@ namespace DarkCodex
             whirlwind.AddComponents(new AbilityMainHandAttackAnimation());
         }
 
+        [PatchInfo(Severity.Fix, "Magnetic Infusion Stacking", "Magnetic Infusion's AC penalty no longer stacks permanently on enemies hit by Energize Weapon", false)]
+        public static void FixMagneticInfusionStacking()
+        {
+            var buff = Helper.Get<BlueprintBuff>("07afee46a4533e74bbb2e962768864ad"); // MagneticInfusionEffectBuff
+
+            foreach (var c in buff.GetComponents<ACBonusAgainstWeaponSubcategory>().ToArray())
+                if (c.GetType() == typeof(ACBonusAgainstWeaponSubcategory))
+                    buff.ReplaceComponent(c, new ACBonusAgainstWeaponSubcategoryCleanup(c));
+
+            foreach (var c in buff.GetComponents<ACBonusAgainstSpellsWithDescriptor>().ToArray())
+                if (c.GetType() == typeof(ACBonusAgainstSpellsWithDescriptor))
+                    buff.ReplaceComponent(c, new ACBonusAgainstSpellsWithDescriptorCleanup(c));
+        }
+
         [PatchInfo(Severity.Fix, "Blade Whirlwind Reach", "Blade Whirlwind's 10 feet radius grows with your reach, e.g. 15 feet with Kinetic Whip", false)]
         public static void FixBladeWhirlwindReach()
         {
