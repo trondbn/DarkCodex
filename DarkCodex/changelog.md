@@ -17,6 +17,7 @@
 - added patch 'Activatable Group Switch': switching to another toggle of the same group (bard songs, monk style strikes and similar) takes effect at once instead of on the next round; turning a toggle off without replacing it still keeps it running until the end of the round, as before
 - fixed Aerial Evasion being a standard action; accepting burn for it is a free action, like the elemental defenses
 - added patch 'Kinetic Blade Orphans': fixes kinetic blades that stay in the hand, unlocked, after the blade is turned off; leftover blades piling up in the shared inventory merged with new ones. Saves with leftover blades are cleaned up the next time a blade is turned on or off
+- added patch 'Shifter's Fury': the natural weapon selected with Shifter's Fury makes the first attack of a full attack and is the weapon used for a standard action attack; clicking Shifter's Fury on the action bar or pressing its hotkey opens the weapon list, not only the small arrow
 
 ## [1.9.6.1]
 - added optional patch 'Gather Power With Weapons' (off by default): Kineticists can gather power while holding weapons, both automatically and with the manual Gather Power ability; shields still follow the normal rules
