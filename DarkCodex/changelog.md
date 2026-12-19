@@ -1,6 +1,7 @@
 # Changelog
 
 ## [1.9.6.2]
+- added toggle 'Wild Shape Appearance': while on, polymorphed characters (wild shape, shifter forms, polymorph spells) look like themselves out of combat and change into their form when combat starts; visual only, the form's stats stay in effect
 - added patch 'Magnetic Infusion Stacking': Magnetic Infusion's -4 AC penalty no longer stacks permanently on enemies hit with Energize Weapon; re-applying the debuff mid-attack left the old penalty behind on every hit
 - added patch 'Death Ward Mass': Death Ward affects all allies within 30 feet of the target at close range instead of one touched creature, and lasts 10 minutes per level instead of 1 minute per level
 - added patch 'Sacred Armor Stacking': Warpriest Sacred Armor's enhancement bonus stacks with the armor's own enhancement bonus again (up to +5) when TabletopTweaks is installed, which otherwise only uses the higher of the two; also stops the Sacred Armor bonus from briefly dropping off when combat starts

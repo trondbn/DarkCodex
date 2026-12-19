@@ -322,6 +322,27 @@ namespace DarkCodex
             }
         }
 
+        [PatchInfo(Severity.Create, "Wild Shape Appearance", "toggle: while on, polymorphed characters (wild shape, shifter forms, polymorph spells) look like themselves out of combat and change into their form when combat starts; visual only, stats are unchanged", true, Requirement: typeof(Patch_PolymorphAppearance))]
+        public static void CreateWildShapeAppearance()
+        {
+            var ability = Helper.CreateBlueprintActivatableAbility(
+                "WildShapeAppearanceToggle",
+                out var buff,
+                "Wild Shape Appearance",
+                "While this is on and you are polymorphed, you look like yourself outside of combat. You change into your form when combat starts and back when it ends. This only changes your appearance: the polymorph's bonuses, size and natural attacks stay in effect.",
+                icon: Helper.StealIcon("e9d4d569f5354fac88e26b058c6a1de8") //DruidWildShape
+                );
+            ability.DeactivateIfCombatEnded = false;
+            ability.DoNotTurnOffOnRest = true;
+
+            buff.Flags(hidden: true);
+            buff.SetComponents(new PolymorphAppearanceToggle());
+            Patch_PolymorphAppearance.ToggleBuff = buff;
+
+            var basics = Helper.Get<BlueprintProgression>("5b72dd2ca2cb73b49903806ee8986325"); //BasicFeatsProgression
+            basics.AddComponents(new AddFactOnlyParty(ability));
+        }
+
         [PatchInfo(Severity.Fix, "Fix Master Shapeshifter", "ensures spells with the Polymorph descriptor get the benefit of Master Shapeshifter", false)]
         public static void FixMasterShapeshifter()
         {

@@ -542,6 +542,7 @@ namespace Shared
             PatchSafe(typeof(Patch_FixAreaDoubleDamage));
             PatchSafe(typeof(Patch_FixAreaEndOfTurn));
             PatchSafe(typeof(Patch_Polymorph));
+            PatchSafe(typeof(Patch_PolymorphAppearance));
             PatchSafe(typeof(Patch_EnduringSpells));
             PatchSafe(typeof(Patch_UnlockClassLevels));
             PatchSafe(typeof(Patch_DarkElementalistBurn));
@@ -587,6 +588,7 @@ namespace Shared
             LoadSafe(General.CreateMadMagic);
             LoadSafe(General.CreateSacredSummons);
             LoadSafe(General.FixMasterShapeshifter);
+            LoadSafe(General.CreateWildShapeAppearance);
             LoadSafe(General.PatchAngelsLight);
             LoadSafe(General.PatchBasicFreebieFeats);
             LoadSafe(General.PatchHideBuffs);
