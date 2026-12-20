@@ -1,4 +1,5 @@
 ﻿using Kingmaker.RuleSystem.Rules.Damage;
+using Kingmaker.Blueprints.Items.Weapons;
 using Kingmaker.UI.UnitSettings;
 using Kingmaker.UnitLogic.Buffs;
 using Kingmaker.UnitLogic.Class.Kineticist;
@@ -68,6 +69,17 @@ namespace CodexLib
             return CalculateBurnCost(this.Owner, element).Total;
         }
 
+        /// <summary>
+        /// Whether this infusion charges attacks with this weapon: natural and unarmed attacks for Kinetic Fist, other weapons for Energize Weapon.
+        /// Touch/ray attacks and kinetic blades (no fighter group) are never charged.
+        /// </summary>
+        public bool AppliesTo(BlueprintItemWeapon wbp)
+        {
+            if ((wbp.IsNatural || wbp.IsUnarmed) ^ this.IsFist)
+                return false;
+            return wbp.FighterGroup != 0;
+        }
+
         public Sprite GetIcon()
         {
             return this.Data.Selected?.Icon;
@@ -81,11 +93,7 @@ namespace CodexLib
             if (this.Data.Selected is not KineticistTree.Element element)
                 return;
 
-            var wbp = evt.Weapon.Blueprint;
-            if ((wbp.IsNatural || wbp.IsUnarmed) ^ this.IsFist)
-                return;
-
-            if (wbp.FighterGroup == 0) // exclude touch/ray attacks and kinetic blades
+            if (!AppliesTo(evt.Weapon.Blueprint))
                 return;
 
             // add damage to weapon stats (does not include metakinesis)
@@ -133,11 +141,7 @@ namespace CodexLib
             if (this.Data.Selected is not KineticistTree.Element element)
                 return;
 
-            var wbp = evt.AttackWithWeapon.Weapon.Blueprint;
-            if ((wbp.IsNatural || wbp.IsUnarmed) ^ this.IsFist)
-                return;
-
-            if (wbp.FighterGroup == 0)
+            if (!AppliesTo(evt.AttackWithWeapon.Weapon.Blueprint))
                 return;
 
             // get default blast for burn calculation

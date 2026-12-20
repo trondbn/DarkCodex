@@ -27,6 +27,7 @@ namespace CodexLib
                 this.SelectionData.Selected = null;
             else
                 this.SelectionData.Selected = this.Blueprint;
+            Patches.Patch_EnergizeWeaponFx.Refresh(this.Unit);
         }
 
         public override bool IsActive() => this.SelectionData.Selected == this.Blueprint;

@@ -30,6 +30,7 @@ namespace CodexLib
             typeof(Patch_ContextStatValue),
             typeof(Patch_ContextValueParams),
             typeof(Patch_DebugReport),
+            typeof(Patch_EnergizeWeaponFx),
             typeof(Patch_FixAbilityTargets),
             typeof(Patch_SummonWeapon),
             typeof(Patch_GetTargetProjectileFix),

@@ -655,6 +655,12 @@
             Burn shown on the action bar for the selected element, or -1 if no element is selected.
             </summary>
         </member>
+        <member name="M:CodexLib.KineticEnergizeFist.AppliesTo(Kingmaker.Blueprints.Items.Weapons.BlueprintItemWeapon)">
+            <summary>
+            Whether this infusion charges attacks with this weapon: natural and unarmed attacks for Kinetic Fist, other weapons for Energize Weapon.
+            Touch/ray attacks and kinetic blades (no fighter group) are never charged.
+            </summary>
+        </member>
         <member name="T:CodexLib.ManeuverBonusHasFact">
             <summary>
             Grants bonus to a combat maneuver while owner has Fact.
@@ -1531,6 +1537,28 @@
             If a component causes an exception, it will try to resolve the asset name.<br />
             If that name is null or wrong formated, it will crash the report and hide any meaningful log entries.<br />
             This patch fills the missing data with nonsense to prevent that bug.
+            </summary>
+        </member>
+        <member name="T:CodexLib.Patches.Patch_EnergizeWeaponFx">
+            <summary>
+            Shows the selected element's weapon enchantment FX (Flaming, Frost, ...) on weapons charged by Energize Weapon, while it is on.
+            The FX is spawned alongside the weapon's enchantment FX, so it follows the same rules (hidden when sheathed, in the doll room, ...).
+            </summary>
+        </member>
+        <member name="M:CodexLib.Patches.Patch_EnergizeWeaponFx.Refresh(Kingmaker.EntitySystem.Entities.UnitEntityData)">
+            <summary>
+            Updates the FX on all weapons of this unit, e.g. after the selected element changed.
+            </summary>
+        </member>
+        <member name="M:CodexLib.Patches.Patch_EnergizeWeaponFx.GetPrefabs(Kingmaker.EntitySystem.Entities.UnitEntityData,Kingmaker.Items.ItemEntityWeapon)">
+            <summary>
+            Weapon FX for the element selected in an active Energize Weapon that applies to this weapon, or null.
+            </summary>
+        </member>
+        <member name="M:CodexLib.Patches.Patch_EnergizeWeaponFx.GetElementFx(CodexLib.KineticistTree.Element)">
+            <summary>
+            The FX of the matching vanilla weapon enchantment for each energy type of the element (Flaming for fire, Frost for cold, ...).
+            Elements without energy damage (physical, force) use the Ghost Touch FX.
             </summary>
         </member>
         <member name="T:CodexLib.Patches.Patch_FixAbilityTargets">
