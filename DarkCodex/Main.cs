@@ -558,6 +558,7 @@ namespace Shared
             PatchSafe(typeof(Patch_AzataFavorableMagic));
             PatchSafe(typeof(Patch_RespecPartially));
             PatchSafe(typeof(Patch_LimitlessActivatables));
+            PatchSafe(typeof(Patch_RecruitAtSelectedArmy));
             if (PatchSafe(typeof(Patch_HideToggleFx)))
                 EventBus.Subscribe(new Patch_HideToggleFx.CombatHandler());
             PatchSafe(typeof(Patch_FixFeatureSelection));

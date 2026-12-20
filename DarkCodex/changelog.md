@@ -1,6 +1,7 @@
 # Changelog
 
 ## [1.9.6.2]
+- added patch 'Recruit At Selected Army': in crusade mode, recruited units join the currently selected army wherever it is, instead of only at the recruit point; 'Create Army' in the recruit window spawns the new army at its position
 - added patch 'Hide Toggle Effects Out Of Combat': the visual effects of your active toggles (bard songs, Cackle/Chant (passive), rage and similar) are hidden outside of combat and show again when combat starts; matters for toggles that stay on after combat, like limitless performances
 - added toggle 'Wild Shape Appearance': while on, polymorphed characters (wild shape, shifter forms, polymorph spells) look like themselves out of combat and change into their form when combat starts; visual only, the form's stats stay in effect
 - added patch 'Magnetic Infusion Stacking': Magnetic Infusion's -4 AC penalty no longer stacks permanently on enemies hit with Energize Weapon; re-applying the debuff mid-attack left the old penalty behind on every hit
