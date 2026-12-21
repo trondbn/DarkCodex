@@ -297,6 +297,10 @@ namespace DarkCodex
             t.ClearFromDublicatedFeaturesByAbilities(features, abilities, activatables);
             abilities = t.ClearAbilitiesGotFromFeat(abilities, features);
             activatables = t.ClearActivatableAbilitiesGotFromFeat(activatables, features);
+            var universal = UniversalFacts;
+            abilities.RemoveAll(a => universal.Contains(a));
+            activatables.RemoveAll(a => universal.Contains(a));
+            features.RemoveAll(f => f.Feature != null && universal.Contains(f.Feature));
             features = CleanFeatures(features, basePart.Type, abilities.Select(a => a.Name).Concat(activatables.Select(a => a.Name)));
 
             // identity: alignment, type, race and classes in one centered block
@@ -565,6 +569,32 @@ namespace DarkCodex
                 foreach (var granted in addFacts.Facts)
                     CollectGrantedFacts(granted, result);
         }
+
+        /// <summary>
+        /// Basic actions every unit has (Charge, Coup de Grace, Fight Defensively, two-weapon fighting, skill actions, and what mods add to them,
+        /// e.g. TabletopTweaks' "Use Weapon One Handed" toggle on Fight Defensively). Built once from the basic-action features and everything they grant.
+        /// </summary>
+        private static HashSet<BlueprintScriptableObject> UniversalFacts
+        {
+            get
+            {
+                if (universalFacts != null)
+                    return universalFacts;
+                var set = new HashSet<BlueprintScriptableObject>();
+                foreach (var guid in new[] {
+                    "3fbd5466fcc609d40bb2dfc3e502f4c4", // CoupDeGraceFeature
+                    "ca22afeb94442b64fb8536e7a9f7dc11", // FightDefensivelyFeature
+                    "6948b379c0562714d9f6d58ccbfa8faa", // TwoWeaponFightingBasicMechanics
+                    "e4c33ff99d638744686112e2a5f49856", // SkillAbilities
+                })
+                    CollectGrantedFacts(ResourcesLibrary.TryGetBlueprint<BlueprintUnitFact>(guid), set);
+                var charge = BlueprintRoot.Instance.SystemMechanics.ChargeAbility;
+                if (charge != null)
+                    set.Add(charge);
+                return universalFacts = set;
+            }
+        }
+        private static HashSet<BlueprintScriptableObject>? universalFacts;
 
         /// <summary>Grants proficiencies, directly or only through granted features (e.g. "Weapon and Armor Proficiency" of warpriests).</summary>
         private static bool IsProficiency(BlueprintUnitFact? fact, int depth)
