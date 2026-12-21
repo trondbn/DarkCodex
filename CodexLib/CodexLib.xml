@@ -644,6 +644,13 @@
             <param name="multiplier">Extra resources per matching fact.</param>
             <param name="increasingFacts">type: <b>BlueprintUnitFact</b></param>
         </member>
+        <member name="T:CodexLib.KineticBladeRushBurn">
+            <summary>
+            Adds the equipped kinetic blade's activation cost (blast, blade infusion and substance infusions) to an ability
+            that attacks with the blade without activating it, like Blade Rush.<br />
+            Infusion cost reductions are left to the ability's own calculation, so they apply once.
+            </summary>
+        </member>
         <member name="M:CodexLib.KineticEnergizeFist.CalculateBurnCost(Kingmaker.EntitySystem.Entities.UnitEntityData,CodexLib.KineticistTree.Element)">
             <summary>
             Burn of one use with the given element: 1 for the infusion, 2 more for composite blasts, plus every
@@ -659,6 +666,13 @@
             <summary>
             Whether this infusion charges attacks with this weapon: natural and unarmed attacks for Kinetic Fist, other weapons for Energize Weapon.
             Touch/ray attacks and kinetic blades (no fighter group) are never charged.
+            </summary>
+        </member>
+        <member name="T:CodexLib.KineticWhipManifest">
+            <summary>
+            Applies <see cref="F:CodexLib.KineticWhipManifest.m_Buff" /> to the owner for 1 round whenever the owner pays for a kinetic blade:
+            a blade activation ability (marked with <see cref="T:Kingmaker.UnitLogic.Abilities.Components.AbilityKineticBlade" />) or one of <see cref="F:CodexLib.KineticWhipManifest.m_Abilities" /> (e.g. Blade Rush).<br />
+            Used by Kinetic Whip: the whip persists until the start of the next turn, so it can make attacks of opportunity.
             </summary>
         </member>
         <member name="T:CodexLib.ManeuverBonusHasFact">

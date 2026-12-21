@@ -92,11 +92,18 @@ namespace DarkCodex
                 new RestrictionKineticWhip()
                 );
 
+            // the whip persists until the start of the next turn: attacks of opportunity only after paying for the blade with the whip active
+            var manifested = Helper.CreateBlueprintBuff("KineticWhipManifestedBuff");
+            manifested.Flags(hidden: true);
+            manifested.SetComponents(
+                Helper.CreateAddMechanicsFeature(MechanicFeature.KineticBladeAttackOfOpportunity)
+                );
+
             buff.Flags(hidden: true);
             buff.SetComponents(
                 new AddKineticistBurnModifier() { BurnType = KineticistBurnType.Infusion, Value = 1, m_AppliableTo = applicable },
                 Helper.CreateAddStatBonus(5, StatType.Reach),
-                Helper.CreateAddMechanicsFeature(MechanicFeature.KineticBladeAttackOfOpportunity)
+                new KineticWhipManifest() { m_Buff = manifested.ToRef(), m_Abilities = [Tree.BladeRush.Activator as BlueprintAbilityReference] }
                 );
 
             var whip = Helper.CreateBlueprintFeature(
