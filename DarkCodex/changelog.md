@@ -23,6 +23,7 @@
 - added patch 'Activatable Group Switch': switching to another toggle of the same group (bard songs, monk style strikes and similar) takes effect at once instead of on the next round; turning a toggle off without replacing it still keeps it running until the end of the round, as before
 - fixed Aerial Evasion being a standard action; accepting burn for it is a free action, like the elemental defenses
 - added patch 'Kinetic Blade Orphans': fixes kinetic blades that stay in the hand, unlocked, after the blade is turned off; leftover blades piling up in the shared inventory merged with new ones. Saves with leftover blades are cleaned up the next time a blade is turned on or off
+- fixed Blade Rush sometimes landing out of reach of the targeted enemy, so the attack never happened; it now lands next to the enemy, on the side facing you when there is room, and attacks the enemy you clicked instead of the one closest to you; it no longer plays a casting animation before teleporting
 - added patch 'Shifter's Fury': the natural weapon selected with Shifter's Fury makes the first attack of a full attack and is the weapon used for a standard action attack; clicking Shifter's Fury on the action bar or pressing its hotkey opens the weapon list, not only the small arrow
 
 ## [1.9.6.1]

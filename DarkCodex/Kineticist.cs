@@ -158,10 +158,10 @@ namespace DarkCodex
                 Helper.CreateAbilityExecuteActionOnCast(
                     Helper.CreateContextActionApplyBuff(BlueprintRoot.Instance.SystemMechanics.ChargeBuff, 1, toCaster: true)
                     ),
-                flashstep.GetComponent<AbilityCustomFlashStep>(),   // bug: m_FlashShot would trigger two attacks (impossible rare)
+                new AbilityCustomBladeRush(flashstep.GetComponent<AbilityCustomFlashStep>()),
                 Step5_burn(null, 1),
                 new RestrictionCanGatherPowerAbility()
-                ).TargetPoint();
+                ).TargetPoint(CastAnimationStyle.Immediate); // no cast animation; the attack plays its own swing
             ability.AsAbility.SpellResistance = false;
             ability.AsAbility.AvailableMetamagic = Metamagic.Quicken;
 
