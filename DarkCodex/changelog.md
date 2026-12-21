@@ -14,7 +14,7 @@
 - added patch 'Ranged Legerdemain Ignored': enemies ignore the invisible helper that Ranged Legerdemain summons to disarm traps and open locks at range; they can't see it, target it or start combat because of it
 - added patch 'Dismiss Free Action': abilities that dismiss your area effects (Dismiss Area Effect, Kineticist Dismiss Infusion and similar abilities from mods) are free actions instead of standard actions
 - added patch 'Instant Unlock Disarm': unlocking locks and disarming traps is instantaneous, without the interact animation; opening unlocked doors and chests is unchanged
-- added patch 'Kinetic Blade Two-Handed': kinetic blades are animated as wielded in two hands while the other hand is empty; visual only, the blade's rules are unchanged
+- added patch 'Kinetic Blade Two-Handed': kinetic blades are animated as wielded in two hands and look like an elven curved blade while the other hand is empty; visual only, the blade's rules are unchanged
 - added patch 'Blade Whirlwind Animation': Blade Whirlwind swings the kinetic blade instead of playing an empty-handed casting animation
 - added patch 'Blade Whirlwind Reach': Blade Whirlwind's 10 feet radius grows with your reach, so Kinetic Whip increases it to 15 feet
 - added patch 'Fix Area Infusion Triggers': fixes substance infusions (like Synaptic) using save DC 11 while an item or toggle aura (like the Holy Symbol of Iomedae) is active; such auras copied your infusions and applied them with their own context instead of your blast's
