@@ -681,6 +681,49 @@ namespace DarkCodex
             });
         }
 
+        [PatchInfo(Severity.Fix, "Fix Substance Burn On Blades", "substance infusions now cost burn when activating a kinetic blade", false)]
+        public static void FixSubstanceBurnOnBlades()
+        {
+            Main.RunLast("Fix Substance Burn On Blades", () =>
+            {
+                // the blade damage ability is a variant of the base blast, so substance infusions apply to it, but its cost is never paid;
+                // burn is paid by the blade's burn ability, which has no parent and so isn't covered by the substance's list of base blasts
+                var bladeBurnByBase = new Dictionary<BlueprintAbility, List<BlueprintAbilityReference>>();
+                foreach (var element in Tree.GetAll(basic: true, composite: true, archetype: true))
+                {
+                    var baseAbility = element.BaseAbility?.Get();
+                    if (baseAbility == null || element.Blade?.Burn?.Get() == null)
+                        continue;
+                    if (!bladeBurnByBase.TryGetValue(baseAbility, out var list))
+                        bladeBurnByBase[baseAbility] = list = [];
+                    list.Add(element.Blade.Burn);
+                }
+
+                var buffs = Tree.GetTalents(substance: true).Select(s => s.Buff?.Get()).ToList();
+                buffs.Add(Helper.Get<BlueprintBuff>("74f5184d9bf809c419d040a1639cbe1b")); //BurningInfusionBuff
+                buffs.Add(Helper.Get<BlueprintBuff>("6d1b4436e500a4c4182dd5bc1ba6b208")); //GutWrenchingInfusionBuff
+
+                foreach (var buff in buffs.Where(w => w != null).Distinct())
+                {
+                    foreach (var modifier in buff.GetComponents<AddKineticistBurnModifier>())
+                    {
+                        if (modifier.m_AppliableTo == null || modifier.m_AppliableTo.Length == 0)
+                            continue; // applies to everything already
+
+                        var present = modifier.m_AppliableTo.Select(s => s.Get()).Where(w => w != null).ToHashSet();
+                        var add = present
+                            .Where(bladeBurnByBase.ContainsKey)
+                            .SelectMany(s => bladeBurnByBase[s])
+                            .Where(w => !present.Contains(w.Get()))
+                            .Distinct()
+                            .ToArray();
+                        if (add.Length > 0)
+                            Helper.AppendAndReplace(ref modifier.m_AppliableTo, add);
+                    }
+                }
+            });
+        }
+
         [PatchInfo(Severity.Fix, "Fix Wall Infusion", "fix Wall Infusion not dealing damage while standing inside", false)]
         public static void FixWallInfusion()
         {
