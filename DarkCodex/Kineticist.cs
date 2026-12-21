@@ -103,7 +103,7 @@ namespace DarkCodex
             buff.SetComponents(
                 new AddKineticistBurnModifier() { BurnType = KineticistBurnType.Infusion, Value = 1, m_AppliableTo = applicable },
                 Helper.CreateAddStatBonus(5, StatType.Reach),
-                new KineticWhipManifest() { m_Buff = manifested.ToRef(), m_Abilities = [Tree.BladeRush.Activator as BlueprintAbilityReference] }
+                new KineticWhipManifest() { m_Buff = manifested.ToRef(), m_Abilities = [Tree.BladeRush.Activator as BlueprintAbilityReference, Tree.BladeWhirlwind.Activator as BlueprintAbilityReference] }
                 );
 
             var whip = Helper.CreateBlueprintFeature(
@@ -175,7 +175,7 @@ namespace DarkCodex
                 Helper.CreatePrerequisiteClassLevel(kineticist_class, 4),
                 Helper.CreatePrerequisiteFeature(blade),
                 Helper.CreateAddFacts(ability),
-                new KineticBladeRushBurn { m_Ability = ability } // the rush attack doesn't activate the blade, so pay for it here
+                new KineticBladeFormBurn { m_Ability = ability } // the rush attack doesn't activate the blade, so pay for it here
                 );
 
             var quickblade = Helper.CreateBlueprintFeature(
@@ -1413,12 +1413,23 @@ namespace DarkCodex
             whirlwind.ReplaceComponent(default(AbilityTargetsAround), new AbilityTargetsAround2(10.Feet()));
             Main.Patch(typeof(Patch_AbilityTargetsAround2));
 
-            // fix burn cost
+            // burn cost: see FixBladeWhirlwindCost
             whirlwind.GetComponent<AbilityEffectRunAction>().Actions.InsertAt(Helper.CreateContextActionApplyBuff(Tree.BladeEnableBuff, Helper.DurationTwoRounds), 0);
+        }
+
+        [PatchInfo(Severity.Fix, "Blade Whirlwind Cost", "Blade Whirlwind costs 3 burn plus the blade's composite blast cost, substance infusions and Kinetic Whip, instead of a flat 5", false)]
+        public static void FixBladeWhirlwindCost()
+        {
+            var whirlwind = (BlueprintAbility)Tree.BladeWhirlwind.Activator.GetBlueprint();
+
+            // vanilla: blast 3 + infusion 2 for every element
             var burn = whirlwind.GetComponent<AbilityKineticist>();
             burn.BlastBurnCost = 0;
             burn.InfusionBurnCost = 3;
-            whirlwind.AddComponents(new AddKineticBladeBurn());
+
+            // the whirlwind attacks with the blade without activating it; its 3 already includes forming the blade
+            Tree.BladeWhirlwind.Feature.Get().AddComponents(
+                new KineticBladeFormBurn { m_Ability = whirlwind.ToRef(), IncludeBladeInfusion = false, SkipIfBladeActivated = false });
         }
 
         #region Helper

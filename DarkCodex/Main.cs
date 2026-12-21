@@ -684,6 +684,7 @@ namespace Shared
             LoadSafe(Kineticist.FixBloodKineticist);
             LoadSafe(Kineticist.FixBladeWhirlwindAnimation);
             LoadSafe(Kineticist.FixBladeWhirlwindReach);
+            LoadSafe(Kineticist.FixBladeWhirlwindCost);
             LoadSafe(Kineticist.FixMagneticInfusionStacking);
             LoadSafe(Kineticist.FixBlastsAreSpellLike);
             LoadSafe(Kineticist.FixSubstanceBurnOnBlades);

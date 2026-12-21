@@ -25,25 +25,27 @@ namespace CodexLib
 
             var burn = ability.CalculateBurnCost(evt.AbilityData);
 
-            // a kinetic blade hit casts the blade's damage ability, but burn is paid by its activation ability;
-            // vanilla damage abilities leave out the blade's own infusion cost (and some modded ones the composite blast cost)
-            int bladeBlast = 0, bladeInfusion = 0;
-            var activation = evt.Initiator.Body.PrimaryHand.MaybeWeapon?.Blueprint.GetComponent<WeaponKineticBlade>() is { } blade && blade.Blast == evt.Blueprint
-                ? blade.ActivationAbility?.GetComponent<AbilityKineticist>() : null;
-            if (activation != null)
-            {
-                bladeBlast = Math.Max(0, activation.BlastBurnCost - ability.BlastBurnCost);
-                bladeInfusion = Math.Max(0, activation.InfusionBurnCost - ability.InfusionBurnCost);
+            int blast = burn.BlastBase + burn.BlastIncrease - burn.BlastDecrease;
+            int infusion = burn.InfusionBase + burn.InfusionIncrease - burn.InfusionDecrease;
 
-                // a hit from Blade Rush also paid for the rush infusion
-                var rush = KineticistTree.Instance.BladeRush?.Activator?.GetBlueprint() as BlueprintAbility;
-                if (rush != null && evt.Initiator.Commands.Raw.Any(a => a is UnitUseAbility use && use.Ability?.Blueprint == rush))
-                    bladeInfusion += rush.GetComponent<AbilityKineticist>()?.InfusionBurnCost ?? 0;
+            // a kinetic blade hit casts the blade's damage ability, but burn is paid by the blade's activation ability,
+            // or by the form infusion making the attack (Blade Rush, Blade Whirlwind); use the cost of what paid,
+            // since the damage ability leaves out the blade's own infusion (vanilla), Kinetic Whip and some substance infusions
+            if (evt.Initiator.Body.PrimaryHand.MaybeWeapon?.Blueprint.GetComponent<WeaponKineticBlade>() is { } blade && blade.Blast == evt.Blueprint)
+            {
+                var payer = GetRunningForm(evt) ?? blade.ActivationAbility;
+                var payerBurn = payer?.GetComponent<AbilityKineticist>();
+                if (payerBurn != null)
+                {
+                    var paid = payerBurn.CalculateBurnCost(evt.AbilityData.Caster, payer);
+                    blast = Math.Max(blast, paid.BlastBase + paid.BlastIncrease - paid.BlastDecrease);
+                    infusion = Math.Max(infusion, paid.InfusionBase + paid.InfusionIncrease - paid.InfusionDecrease);
+                }
             }
 
             int pool = burn.GatherPower;
-            KineticistAbilityBurnCost.DecreaseWithPool(burn.BlastBase + bladeBlast + burn.BlastIncrease - burn.BlastDecrease, ref pool);
-            KineticistAbilityBurnCost.DecreaseWithPool(burn.InfusionBase + bladeInfusion + burn.InfusionIncrease - burn.InfusionDecrease, ref pool);
+            KineticistAbilityBurnCost.DecreaseWithPool(blast, ref pool);
+            KineticistAbilityBurnCost.DecreaseWithPool(infusion, ref pool);
             KineticistAbilityBurnCost.DecreaseWithPool(burn.MetakinesisBase + burn.MetakinesisIncrease - burn.MetakinesisDecrease, ref pool);
 
             if (evt.Initiator.Progression.GetClassLevel(KineticistTree.Instance.Class) >= 9)
@@ -64,6 +66,22 @@ namespace CodexLib
 
         public void OnEventDidTrigger(RuleCalculateAbilityParams evt)
         {
+        }
+
+        /// <summary>Blade Rush or Blade Whirlwind, if the unit is using one right now.</summary>
+        private static BlueprintAbility GetRunningForm(RuleCalculateAbilityParams evt)
+        {
+            var tree = KineticistTree.Instance;
+            var rush = tree.BladeRush?.Activator?.GetBlueprint() as BlueprintAbility;
+            var whirlwind = tree.BladeWhirlwind?.Activator?.GetBlueprint() as BlueprintAbility;
+
+            foreach (var command in evt.Initiator.Commands.Raw)
+            {
+                var running = (command as UnitUseAbility)?.Ability?.Blueprint;
+                if (running != null && (running == rush || running == whirlwind))
+                    return running;
+            }
+            return null;
         }
     }
 }

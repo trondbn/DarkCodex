@@ -560,6 +560,9 @@
         <member name="M:CodexLib.ApplyToSummonUnit.OnEventDidTrigger(Kingmaker.RuleSystem.Rules.RuleSummonUnit)">
             <summary />
         </member>
+        <member name="M:CodexLib.AutoMetakinesis.GetRunningForm(Kingmaker.RuleSystem.Rules.Abilities.RuleCalculateAbilityParams)">
+            <summary>Blade Rush or Blade Whirlwind, if the unit is using one right now.</summary>
+        </member>
         <member name="F:CodexLib.BleedBuff.BuffBleed">
             <summary>type: <b>BlueprintBuff</b></summary>
         </member>
@@ -644,12 +647,20 @@
             <param name="multiplier">Extra resources per matching fact.</param>
             <param name="increasingFacts">type: <b>BlueprintUnitFact</b></param>
         </member>
-        <member name="T:CodexLib.KineticBladeRushBurn">
+        <member name="T:CodexLib.KineticBladeFormBurn">
             <summary>
-            Adds the equipped kinetic blade's activation cost (blast, blade infusion and substance infusions) to an ability
-            that attacks with the blade without activating it, like Blade Rush.<br />
-            Infusion cost reductions are left to the ability's own calculation, so they apply once.
+            For a form infusion that attacks with the kinetic blade without activating it (Blade Rush, Blade Whirlwind):
+            adds the equipped blade's activation cost to <see cref="F:CodexLib.KineticBladeFormBurn.m_Ability" />.<br />
+            That is the composite blast cost and the burn modifiers that only apply to the blade (substance infusions, Kinetic Whip);
+            modifiers that already apply to <see cref="F:CodexLib.KineticBladeFormBurn.m_Ability" /> itself are not counted twice.
+            With <see cref="F:CodexLib.KineticBladeFormBurn.IncludeBladeInfusion" /> the blade's own infusion point is added as well.
             </summary>
+        </member>
+        <member name="F:CodexLib.KineticBladeFormBurn.IncludeBladeInfusion">
+            <summary>Add the blade's own infusion cost (Blade Rush manifests the blade; Blade Whirlwind's cost already includes it).</summary>
+        </member>
+        <member name="F:CodexLib.KineticBladeFormBurn.SkipIfBladeActivated">
+            <summary>Add nothing while the blade is already paid for and not yet used.</summary>
         </member>
         <member name="M:CodexLib.KineticEnergizeFist.CalculateBurnCost(Kingmaker.EntitySystem.Entities.UnitEntityData,CodexLib.KineticistTree.Element)">
             <summary>
