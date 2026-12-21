@@ -5,6 +5,7 @@ using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Class.Kineticist;
+using Kingmaker.UnitLogic.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,9 +24,26 @@ namespace CodexLib
             if (ability == null) return;
 
             var burn = ability.CalculateBurnCost(evt.AbilityData);
+
+            // a kinetic blade hit casts the blade's damage ability, but burn is paid by its activation ability;
+            // vanilla damage abilities leave out the blade's own infusion cost (and some modded ones the composite blast cost)
+            int bladeBlast = 0, bladeInfusion = 0;
+            var activation = evt.Initiator.Body.PrimaryHand.MaybeWeapon?.Blueprint.GetComponent<WeaponKineticBlade>() is { } blade && blade.Blast == evt.Blueprint
+                ? blade.ActivationAbility?.GetComponent<AbilityKineticist>() : null;
+            if (activation != null)
+            {
+                bladeBlast = Math.Max(0, activation.BlastBurnCost - ability.BlastBurnCost);
+                bladeInfusion = Math.Max(0, activation.InfusionBurnCost - ability.InfusionBurnCost);
+
+                // a hit from Blade Rush also paid for the rush infusion
+                var rush = KineticistTree.Instance.BladeRush?.Activator?.GetBlueprint() as BlueprintAbility;
+                if (rush != null && evt.Initiator.Commands.Raw.Any(a => a is UnitUseAbility use && use.Ability?.Blueprint == rush))
+                    bladeInfusion += rush.GetComponent<AbilityKineticist>()?.InfusionBurnCost ?? 0;
+            }
+
             int pool = burn.GatherPower;
-            KineticistAbilityBurnCost.DecreaseWithPool(burn.BlastBase + burn.BlastIncrease - burn.BlastDecrease, ref pool);
-            KineticistAbilityBurnCost.DecreaseWithPool(burn.InfusionBase + burn.InfusionIncrease - burn.InfusionDecrease, ref pool);
+            KineticistAbilityBurnCost.DecreaseWithPool(burn.BlastBase + bladeBlast + burn.BlastIncrease - burn.BlastDecrease, ref pool);
+            KineticistAbilityBurnCost.DecreaseWithPool(burn.InfusionBase + bladeInfusion + burn.InfusionIncrease - burn.InfusionDecrease, ref pool);
             KineticistAbilityBurnCost.DecreaseWithPool(burn.MetakinesisBase + burn.MetakinesisIncrease - burn.MetakinesisDecrease, ref pool);
 
             if (evt.Initiator.Progression.GetClassLevel(KineticistTree.Instance.Class) >= 9)

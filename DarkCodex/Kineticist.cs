@@ -167,7 +167,8 @@ namespace DarkCodex
                 ).SetComponents(
                 Helper.CreatePrerequisiteClassLevel(kineticist_class, 4),
                 Helper.CreatePrerequisiteFeature(blade),
-                Helper.CreateAddFacts(ability)
+                Helper.CreateAddFacts(ability),
+                new KineticBladeRushBurn { m_Ability = ability } // the rush attack doesn't activate the blade, so pay for it here
                 );
 
             var quickblade = Helper.CreateBlueprintFeature(
