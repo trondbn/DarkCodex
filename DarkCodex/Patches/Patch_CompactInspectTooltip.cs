@@ -360,12 +360,8 @@ namespace DarkCodex
             AddSpellResistance(lines, def);
             AddDamageReduction(lines, def);
             AddEnergyResistance(lines, def);
-            scratch.Clear();
-            t.AddImmunities(scratch, def);
-            AddLine(lines, tt.Immunities, CleanImmunities(Texts(scratch).LastOrDefault()));
-            scratch.Clear();
-            t.AddVulnerabilities(scratch, def);
-            AddLine(lines, tt.Vulnerabilities, CleanImmunities(Texts(scratch).LastOrDefault()));
+            AddLine(lines, tt.Immunities, Immunities(def.Immunities));
+            AddLine(lines, tt.Vulnerabilities, Vulnerabilities(def));
             AddTextBlock(list, lines);
 
             // offence: attacks and BAB/CMB/CMD as text lines
@@ -621,36 +617,85 @@ namespace DarkCodex
         {
             if (items.Count <= max)
                 return Join(items);
-            return Join(items.Take(max)) + ", " + Dim($"+{items.Count - max}");
+            var shown = items.Take(max).ToList();
+            return Join(shown) + Separator(shown) + Dim($"+{items.Count - max}");
         }
 
 
         /// <summary>
-        /// Vanilla immunity text bolds every entry and repeats the maneuver label ("Combat Maneuver: Combat Maneuver: Trip").
-        /// Plain entries, repeated entries removed, and sub-labels styled and indented below the line label.
+        /// Same content as vanilla AddImmunities, built from the data rather than vanilla's text so each entry stays whole
+        /// (spell names can contain commas) and repeated entries are dropped.
         /// </summary>
-        private static string? CleanImmunities(string? text)
+        private static string? Immunities(UnitDescription.ImmunitiesData? im)
         {
-            if (string.IsNullOrWhiteSpace(text))
+            if (im == null)
                 return null;
-            string maneuver = UIStrings.Instance.CharacterSheet.CombatManeuver;
-            text = text!.Replace("<b>", "").Replace("</b>", "").Trim();
-            text = text.Replace($"{maneuver}: {maneuver}: ", $"{maneuver}: ");
-            text = text.Replace($", {maneuver}: ", ", ");
-            var lines = text.Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToArray();
-            for (int i = 0; i < lines.Length; i++)
+            var tt = UIStrings.Instance.Tooltips;
+            var cs = UIStrings.Instance.CharacterSheet;
+
+            var general = new List<string>();
+            var descriptor = im.SpellDescriptorImmunity.Value;
+            for (int i = 0; i < 64; i++)
             {
-                int colon = lines[i].IndexOf(": ");
-                string label = colon > 0 && colon < 40 ? lines[i].Substring(0, colon) : "";
-                string entries = label.Length > 0 ? lines[i].Substring(colon + 2) : lines[i];
-                // vanilla lists a spell once per source (e.g. "Magic Missile, Magic Missile")
-                entries = string.Join(", ", entries.Split(new[] { ", " }, System.StringSplitOptions.RemoveEmptyEntries).Select(e => e.Trim()).Where(e => e.Length > 0).Distinct());
-                // sub-labels sit under the Immunities label: italic in text color, and indented on their own lines (wrapped lines stay indented)
-                lines[i] = label.Length > 0 ? $"<i>{label}</i>: {entries}" : entries;
-                if (i > 0)
-                    lines[i] = $"<indent={SubIndent}>{lines[i]}</indent>";
+                var flag = (Kingmaker.Blueprints.Classes.Spells.SpellDescriptor)(1L << i);
+                if ((descriptor & flag) != 0)
+                    general.Add(UIUtilityTexts.GetSpellDescriptor(flag));
             }
-            return string.Join("\n", lines);
+            if (im.CriticalHitsImmunity) general.Add(tt.CriticalHits);
+            if (im.NonMagicWeaponImmunity) general.Add(tt.NonMagicWeaponImmunity);
+            if (im.AbilityScoreDamageImmunity) general.Add(tt.AbilityScoreDamage);
+            if (im.AbilityScoreDrainImmunity) general.Add(tt.Drain);
+            if (im.PrecisionDamageImmunity) general.Add(tt.PrecisionDamage);
+            if (im.SpellImmunityToSingleTargetSpells) general.Add(tt.SpellImmunityToSingleTargetSpells);
+            if (im.TotalSwarmImmunity) general.Add(tt.TotalSwarmImmunity);
+            if (im.PartialSwarmImmunity) general.Add(tt.PartialSwarmImmunity);
+            if (im.ImmuneToAllManeuvers) general.Add(tt.ImmuneToAllManeuvers);
+            if (im.SpellImmunity) general.Add(tt.SpellImmunity);
+
+            var sub = new List<(string, IEnumerable<string>)>();
+            if (!im.ImmuneToAllManeuvers)
+                sub.Add((tt.Energy, im.EnergyImmunity.Select(e => UIUtilityTexts.GetTextByKey(e))));
+            sub.Add((cs.CombatManeuver, im.ImmuneToManeuvers.Select(m => UIUtilityTexts.GetManeuverText(m))));
+            sub.Add((UIUtilityTexts.FirstCharToUpper(tt.SpellImmunity), im.ImmuneToSpells.Where(s => s != null).Select(s => s.Name)));
+            sub.Add((cs.BuffsAndConditions, im.ImmuneToBuffs.Where(b => b != null).Select(b => b.Name)
+                .Concat(im.ConditionImmunity.Select(c => UIUtilityTexts.GetConditionText(c)))));
+            return LabeledLines(general, sub);
+        }
+
+        /// <summary>Same content as vanilla AddVulnerabilities.</summary>
+        private static string? Vulnerabilities(UnitInspectInfoByPart.DefencePartData def)
+        {
+            var im = def.Immunities;
+            if (im == null)
+                return null;
+            var sub = new List<(string, IEnumerable<string>)>();
+            if (im.SpellImmunity)
+                sub.Add((UIStrings.Instance.CharacterSheet.Spells, im.SpellImmunityExceptions.Where(s => s != null).Select(s => s.Name)));
+            if (def.Vulnerabilities?.EnergyVulnerability != null)
+                sub.Add((UIStrings.Instance.Tooltips.Energy, def.Vulnerabilities.EnergyVulnerability.Select(e => UIUtilityTexts.GetTextByKey(e))));
+            return LabeledLines(new List<string>(), sub);
+        }
+
+        /// <summary>
+        /// Unlabeled entries first, then one line per sub-label. Sub-labels sit under the line's own label:
+        /// italic in text color, and indented on their own lines (wrapped lines stay indented).
+        /// </summary>
+        private static string? LabeledLines(List<string> general, List<(string label, IEnumerable<string> entries)> sub)
+        {
+            var lines = new List<string>();
+            var first = Join(general.Distinct());
+            if (first.Length > 0)
+                lines.Add(first);
+            foreach (var (label, entries) in sub)
+            {
+                // vanilla lists a spell once per source (e.g. "Magic Missile, Magic Missile")
+                var text = Join(entries.Distinct());
+                if (text.Length > 0)
+                    lines.Add($"<i>{label}</i>: {text}");
+            }
+            for (int i = 1; i < lines.Count; i++)
+                lines[i] = $"<indent={SubIndent}>{lines[i]}</indent>";
+            return lines.Count > 0 ? string.Join("\n", lines) : null;
         }
 
 
@@ -662,7 +707,7 @@ namespace DarkCodex
                 yield return group.Count() > 1 ? $"{group.Key.Name} X{group.Count()}" : group.Key.Name;
         }
 
-        private static string Skills(UnitDescription.SkillsData skills)
+        private static string? Skills(UnitDescription.SkillsData? skills)
         {
             if (skills == null)
                 return null;
@@ -797,10 +842,23 @@ namespace DarkCodex
             return $"<size=80%><color=#{ColorUtility.ToHtmlStringRGB(BlueprintRoot.Instance.UIRoot.TooltipColors.Default)}>{text}</color></size>";
         }
 
+        /// <summary>
+        /// Comma-separated, or semicolon-separated when an entry has a comma of its own
+        /// (e.g. "Cure Light Wounds, Mass"), so entries stay distinguishable.
+        /// </summary>
         private static string Join(IEnumerable<string> items)
         {
-            return string.Join(", ", items.Where(s => !string.IsNullOrWhiteSpace(s)));
+            var list = items.Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+            return string.Join(Separator(list), list);
         }
+
+        private static string Separator(IEnumerable<string> items)
+        {
+            return items.Any(s => StripTags(s).Contains(',')) ? "; " : ", ";
+        }
+
+        private static readonly System.Text.RegularExpressions.Regex Tags = new("<[^>]*>");
+        private static string StripTags(string text) => Tags.Replace(text, "");
 
         private static void AddLine(List<string> lines, string label, string? value)
         {
