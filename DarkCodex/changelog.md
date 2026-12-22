@@ -18,6 +18,7 @@
 - added patch 'Kinetic Blade Two-Handed': kinetic blades are animated as wielded in two hands and look like an elven curved blade while the other hand is empty; visual only, the blade's rules are unchanged
 - added patch 'Blade Whirlwind Animation': Blade Whirlwind swings the kinetic blade instead of playing an empty-handed casting animation
 - added patch 'Blade Whirlwind Reach': Blade Whirlwind's 10 feet radius grows with your reach, so Kinetic Whip increases it to 15 feet
+- added patch 'Blade Whirlwind Elements': Blade Whirlwind works with every kinetic blade; it was unusable with telekinetic and force blades (KineticistElementsExpanded) and with the blood blade
 - added patch 'Fix Area Infusion Triggers': fixes substance infusions (like Synaptic) using save DC 11 while an item or toggle aura (like the Holy Symbol of Iomedae) is active; such auras copied your infusions and applied them with their own context instead of your blast's
 - added mythic ability 'Limitless Divine Weapon Bond': paladins no longer have a limited number of Divine Weapon Bond uses per day; casting it again replaces the active Divine Weapon Bond buff instead of stacking another one
 - added 'Mythic Inspiration Greatness/Heroics': Mythic Inspiration also increases the bonuses of Inspire Greatness (attack and Fortitude) and Inspire Heroics (saves and AC) by 1 + 1 for every three mythic ranks above 1st

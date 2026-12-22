@@ -1404,6 +1404,31 @@ namespace DarkCodex
             Main.Patch(typeof(Patch_AbilityTargetsAroundPlusReach));
         }
 
+        [PatchInfo(Severity.Fix, "Blade Whirlwind Elements", "Blade Whirlwind works with every kinetic blade, e.g. telekinetic, force and blood, instead of only the vanilla elements", false)]
+        public static void FixBladeWhirlwindElements()
+        {
+            var whirlwind = (BlueprintAbility)Tree.BladeWhirlwind.Activator.GetBlueprint();
+
+            // vanilla requires one of 17 blade buffs; modded elements are registered by other mods, so wait until everything is loaded
+            Main.RunLast("Blade Whirlwind Elements", () =>
+            {
+                var hasFacts = whirlwind.GetComponent<Kingmaker.UnitLogic.Abilities.Components.CasterCheckers.AbilityCasterHasFacts>();
+                if (hasFacts == null)
+                    return;
+
+                var known = new HashSet<BlueprintGuid>(hasFacts.m_Facts.Select(s => s.deserializedGuid));
+                var add = new List<BlueprintUnitFactReference>();
+                foreach (var element in Tree.GetAll(basic: true, composite: true, archetype: true))
+                {
+                    var buff = element?.Blade?.Activatable?.Get()?.Buff;
+                    if (buff != null && known.Add(buff.AssetGuid))
+                        add.Add(buff.ToRef2());
+                }
+
+                Helper.AppendAndReplace(ref hasFacts.m_Facts, add);
+            });
+        }
+
         [PatchInfo(Severity.Fix | Severity.WIP | Severity.Hidden, "Blade Whirlwind", "fix Blade Whirlwind reach and cost", false)]
         public static void FixBladeWhirlwind()
         {
