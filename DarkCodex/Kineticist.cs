@@ -255,7 +255,7 @@ namespace DarkCodex
                 Helper.CreateAbilityEffectRunAction(0, regain_halfmove, apply_debuff, three2three, two2three, one2two, zero2one),
                 new RestrictionCanGatherPowerAbility());
             mobile_gathering_short_ab.CanTargetSelf = true;
-            mobile_gathering_short_ab.Animation = CastAnimationStyle.Self;//UnitAnimationActionCastSpell.CastAnimationStyle.Kineticist;
+            mobile_gathering_short_ab.Animation = CastAnimationStyle.Immediate; // no cast animation
             mobile_gathering_short_ab.HasFastAnimation = true;
 
             // same as above but standard action and 2 levels of gatherpower
@@ -280,7 +280,7 @@ namespace DarkCodex
                 new RestrictionCanGatherPowerAbility(),
                 Helper.CreateAbilityIsFullRoundInTurnBased());
             mobile_gathering_long_ab.CanTargetSelf = true;
-            mobile_gathering_long_ab.Animation = CastAnimationStyle.Self;
+            mobile_gathering_long_ab.Animation = CastAnimationStyle.Immediate;
             mobile_gathering_long_ab.HasFastAnimation = true;
 
             var mobile_gathering_feat = Helper.CreateBlueprintFeature(
@@ -625,8 +625,9 @@ namespace DarkCodex
         {
             var gather_original_ab = Helper.Get<BlueprintAbility>("6dcbffb8012ba2a4cb4ac374a33e2d9a"); //GatherPower
             gather_original_ab.Hidden = false;
-            gather_original_ab.Animation = CastAnimationStyle.SelfTouch;
+            gather_original_ab.Animation = CastAnimationStyle.Immediate; // no cast animation
             gather_original_ab.AddComponents(new RestrictionCanGatherPowerAbility());
+            Main.Patch(typeof(Patch_GatherPowerPending)); // without a cast animation, automatic gathering would gather twice
         }
 
         [PatchInfo(Severity.Extend, "Demon Charge", "Demon Charge also gathers power", true)]

@@ -1,6 +1,7 @@
 # Changelog
 
 ## [1.9.6.2]
+- Gather Power and Mobile Gathering no longer play a casting animation, including the automatic gathering before a blast; in real time the gather step no longer delays the blast
 - added patch 'Compact Inspect Tooltip': the popup shown when hovering an enemy with Inspect active is condensed (stats, defenses, attacks, abilities, spells and skills take far fewer rows; CR and XP are shown under the name; weapon and armor proficiencies, creature-type traits, immunity-only features and repeated features are hidden, and the feat list is capped at 15 in the popup) and may grow taller and slightly wider, so everything fits without opening the full window; the active effects and conditions show as one comma-separated line with tiny inline icons; the Shift+right-click inspect window uses the same condensed layout and keeps its hoverable (now smaller) icons for abilities, features, spells and buffs; also applies to party members when another mod (e.g. InspectEverything) makes them inspectable
 - added patch 'Recruit At Selected Army': in crusade mode, recruited units join the currently selected army wherever it is, instead of only at the recruit point; 'Create Army' in the recruit window spawns the new army at its position
 - added patch 'Hide Toggle Effects Out Of Combat': the visual effects of your active toggles (bard songs, Cackle/Chant (passive), rage and similar) are hidden outside of combat and show again when combat starts; matters for toggles that stay on after combat, like limitless performances
