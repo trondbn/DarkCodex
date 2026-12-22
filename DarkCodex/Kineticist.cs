@@ -1373,6 +1373,7 @@ namespace DarkCodex
 
             whirlwind.NeedEquipWeapons = true;
             whirlwind.AddComponents(new AbilityMainHandAttackAnimation());
+            Main.Patch(typeof(Patch_MainHandAttackAnimationStyle));
         }
 
         [PatchInfo(Severity.Fix, "Magnetic Infusion Stacking", "Magnetic Infusion's AC penalty no longer stacks permanently on enemies hit by Energize Weapon", false)]
